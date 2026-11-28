@@ -90,16 +90,17 @@
     /*
       원본 v-image의 padding-bottom:100%와 동일한 정사각형 이미지 영역입니다.
     */
-    .cover {
+        .cover {
       position: relative;
       width: 100%;
-      aspect-ratio: 1 / 1;
+      /* aspect-ratio: 1 / 1;  <-- 이 줄을 삭제하세요 */
+      padding: 12px 12px 0; /* 두 번째 스샷처럼 상하좌우 여백을 주려면 추가 */
       overflow: hidden;
       background: #fff;
     }
 
     .cover::before {
-      content: "logo.png";
+      content: "IMG_5973.jpeg";
       position: absolute;
       inset: 0;
       display: grid;
@@ -112,9 +113,9 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      height: 100%;
+      height: auto;        /* 100% 대신 auto로 변경하여 원본 비율 유지 */
       display: block;
-      object-fit: cover;
+      object-fit: contain; /* cover 대신 contain으로 변경 */
       object-position: center;
     }
 
@@ -259,7 +260,7 @@
     }
 
     .portrait::before {
-      content: "face.jpg";
+      content: "IMG_5974.jpeg";
       position: absolute;
       inset: 0;
       display: grid;
@@ -534,34 +535,34 @@
       <section class="ticket-card">
         <div class="cover">
           <img
-            src="./logo.png"
+            src="./IMG_5973.jpeg"
             alt="Bloom Garden Party"
             onerror="this.style.display='none'"
           />
         </div>
 
         <div class="ticket-info">
-          <p class="performance-summary">7月12日（日）15:00公演</p>
-          <h1 class="performance-date">2026年7月12日（日）15:00</h1>
+          <p class="performance-summary">11月28日（土）16:30公演</p>
+          <h1 class="performance-date">2026年11月28日（土）16:30</h1>
 
           <div class="time-row">
-            <span>[開場] 13:00</span>
-            <span>[開演] 15:00</span>
+            <span>[開場] 15:30</span>
+            <span>[開演] 16:30</span>
           </div>
 
           <div class="venue-block">
-            <p>ベルーナドーム</p>
-            <p>埼玉県所沢市上山口2135</p>
+            <p>石川・石川県産業展示館（4号館）</p>
+            <p>石川県金沢市袋畠町南193番地</p>
           </div>
 
           <section class="info-section">
             <p class="info-label">座席番号</p>
-            <p class="ticket-attr">アリーナ　ハナショウブ２ブロック　6列　11番</p>
+            <p class="ticket-attr">きんぱく３ブロック　13列　9番</p>
           </section>
 
           <section class="info-section">
             <p class="info-label">氏名</p>
-            <p class="ticket-attr">イ　スンミン</p>
+            <p class="ticket-attr">ジョン ドンフン</p>
           </section>
 
           <div class="roulette" aria-hidden="true"></div>
@@ -596,7 +597,7 @@
             <div class="portrait-cell">
               <div class="portrait">
                 <img
-                  src="./face.jpg"
+                  src="./IMG_5974.jpeg"
                   alt="本人写真"
                   onerror="this.style.display='none'"
                 />
@@ -637,37 +638,37 @@
       <div class="detail-scroll">
         <div class="detail-row">
           <p class="detail-label">公演日</p>
-          <p class="detail-value">2026年7月12日（日）15:00</p>
+          <p class="detail-value">2026年11月28日（土）16:30</p>
         </div>
 
         <div class="detail-row">
           <p class="detail-label">開場時間</p>
-          <p class="detail-value">13:00</p>
+          <p class="detail-value">15:30</p>
         </div>
 
         <div class="detail-row">
           <p class="detail-label">開演時間</p>
-          <p class="detail-value">15:00</p>
+          <p class="detail-value">16:30</p>
         </div>
 
         <div class="detail-row">
           <p class="detail-label">会場</p>
-          <p class="detail-value">ベルーナドーム</p>
+          <p class="detail-value">石川・石川県産業展示館（4号館）</p>
         </div>
 
         <div class="detail-row">
           <p class="detail-label">住所</p>
-          <p class="detail-value">埼玉県所沢市上山口2135</p>
+          <p class="detail-value">石川県金沢市袋畠町南193番地</p>
         </div>
 
         <div class="detail-row">
           <p class="detail-label">座席番号</p>
-          <p class="detail-value">アリーナ　ハナショウブ２ブロック　6列　11番</p>
+          <p class="detail-value">きんぱく３ブロック　13列　9番</p>
         </div>
 
         <div class="detail-row">
           <p class="detail-label">氏名</p>
-          <p class="detail-value">イ　スンミン</p>
+          <p class="detail-value">ジョン ドンフン</p>
         </div>
 
         <div class="notice">
